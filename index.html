@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf2f2">
+    <title>NOHLAN F4 — The Impossible Dream</title>
+    <meta name="description" content="NOHLAN F4 — the journey of a young driver toward Formula 4. Ambition, transparent progress and partnerships. The Impossible Dream.">
+    <link rel="icon" href="assets/logo-nohlan-black.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="site.js" defer></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+
+    <header class="global-bar">
+      <a class="global-bar__logo" href="#home" aria-label="NOHLAN F4 — Home">
+        <span class="global-bar__logo-mark">
+          <img src="assets/logo-nohlan-black.png" alt="Logo NOHLAN F4" width="40" height="40" class="global-bar__logo-img">
+          <img src="assets/logo-nohlan-white.png" alt="" width="40" height="40" class="global-bar__logo-img global-bar__logo-img--white">
+        </span>
+        <span class="global-bar__wordmark">NOHLAN&nbsp;<span>F4</span></span>
+      </a>
+      <nav class="global-nav" aria-label="Main navigation">
+        <ul class="global-nav__list">
+          <li><a href="#home" data-section="home" class="is-active">Home</a></li>
+          <li><a href="#about" data-section="about">About</a></li>
+          <li><a href="#vision" data-section="vision">Vision</a></li>
+          <li><a href="#progress" data-section="progress">Progress</a></li>
+          <li><a href="#sponsors" data-section="sponsors">Sponsors</a></li>
+          <li><a href="#opportunities" data-section="opportunities">Opportunities</a></li>
+          <li><a href="#news" data-section="news">News</a></li>
+          <li><a href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+        <span class="global-nav__glow" aria-hidden="true"></span>
+        <span class="global-nav__indicator" aria-hidden="true"></span>
+      </nav>
+      <a
+        class="global-bar__social"
+        data-social-link="instagram"
+        href="https://www.instagram.com/nohlan_boyer?cnvx=cmFzaTZ2em04MHpr"
+        target="_blank"
+        rel="noopener"
+        aria-label="NOHLAN F4 on Instagram"
+      ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"></rect><circle cx="12" cy="12" r="4.3"></circle><circle class="global-bar__social-dot" cx="17.4" cy="6.6" r="1.15"></circle></svg></a>
+    </header>
+
+    <main>
+      <!-- ============ SECTION 1 — HERO (apprové, intact) ============ -->
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero__sticky">
+          <div class="hero__stage">
+            <img
+              class="hero__media hero__fallback"
+              src="assets/frames/ezgif-frame-001.jpg"
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            >
+            <canvas class="hero__media hero__canvas" aria-hidden="true"></canvas>
+            <h1 id="hero-title" class="hero__title">NOHLAN <span>F4</span></h1>
+            <img
+              class="hero__media hero__driver"
+              src="assets/driver-cutout.png"
+              alt="Race driver in a white race suit, black-visored helmet and Hans device"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <p id="hero-slogan" class="hero__slogan">
+              <span class="hero__slogan-line">The</span>
+              <span class="hero__slogan-line">Impossible</span>
+              <span class="hero__slogan-line">Dream</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 2 — ABOUT (black) ============ -->
+      <section class="panel panel--dark about" id="about" aria-labelledby="about-title">
+        <div class="mini-sponsors reveal" aria-label="Project partners">
+          <div class="mini-sponsors__track" data-mini-sponsors>
+            <p class="mini-sponsors__empty">YOUR BRAND COULD BE PART OF THE JOURNEY.</p>
+          </div>
+        </div>
+
+        <div class="about__head reveal">
+          <p class="kicker kicker--silver">ABOUT NOHLAN F4</p>
+          <h2 id="about-title" class="about__headline">THE JOURNEY BEGINS HERE.</h2>
+          <p class="about__intro">
+            NOHLAN F4 is an ambitious motorsport project built around one goal:
+            reaching Formula 4. Every step matters. Every decision counts. This
+            journey is about preparation, progression and creating the
+            opportunities needed to turn a dream into reality. Follow the
+            journey and discover what it takes to move closer to the starting grid.
+          </p>
+        </div>
+
+        <div class="gallery-viewport">
+          <div class="gallery" data-mouse-gallery>
+            <figure class="gallery__card gallery__card--outer reveal">
+              <img src="assets/media/karting.jpg" alt="Karting session — single-seater development" loading="lazy" decoding="async" data-gallery-img="karting">
+            </figure>
+            <figure class="gallery__card gallery__card--dark reveal">
+              <img src="assets/media/circuit-wide.jpg" alt="Racing circuit environment" loading="lazy" decoding="async" data-gallery-img="circuit">
+            </figure>
+            <div class="gallery__center">
+              <div class="gallery__text reveal">
+                <p>The road to Formula&nbsp;4 is built with discipline: every lap on track, every technical detail and every decision counts.</p>
+              </div>
+              <figure class="gallery__card gallery__card--tall reveal">
+                <img src="assets/media/f4-track-action.jpg" alt="Formula 4 single-seater on track" loading="lazy" decoding="async" data-gallery-img="action">
+              </figure>
+            </div>
+            <figure class="gallery__card gallery__card--dark reveal">
+              <img src="assets/media/f4-cockpit.jpg" alt="Single-seater cockpit and helmet detail" loading="lazy" decoding="async" data-gallery-img="cockpit">
+            </figure>
+            <figure class="gallery__card gallery__card--outer reveal">
+              <img src="assets/media/f4-paddock.jpg" alt="Formula 4 paddock atmosphere" loading="lazy" decoding="async" data-gallery-img="paddock">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 3 — VISION (black) ============ -->
+      <section class="panel panel--dark vision" id="vision" aria-labelledby="vision-title">
+        <div class="vision__text reveal">
+          <p class="kicker kicker--silver">THE PURPOSE</p>
+          <h2 id="vision-title" class="vision__headline">BEYOND<br>THE DREAM.</h2>
+          <div class="vision__copy">
+            <p>Every racing journey starts with a decision to pursue something bigger.</p>
+            <p>For NOHLAN, Formula 4 represents the first major destination in a much larger motorsport ambition.</p>
+            <p>Getting there requires commitment, preparation, learning and the support of people who believe in the vision.</p>
+            <p>NOHLAN F4 is more than a destination. It is the journey of building the foundations, creating opportunities and turning ambition into progress.</p>
+            <p>The goal is ambitious. The work starts now.</p>
+          </div>
+        </div>
+        <div class="vision__visual reveal">
+          <figure class="vision__card vision__card--back">
+            <img src="assets/media/f4-white-studio.jpg" alt="Formula 4 racing car in the studio" loading="lazy" decoding="async">
+          </figure>
+          <figure class="vision__card vision__card--front">
+            <img src="assets/media/track-curve.jpg" alt="Circuit corner in a motorsport environment" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 4 — PROGRESS (black) ============ -->
+      <section class="panel panel--dark progression" id="progress" aria-labelledby="progression-title">
+        <h2 id="progression-title" class="sr-only">Project progress</h2>
+        <div class="progression__bar reveal" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-progress-bar>
+          <div class="progression__fill" data-progress-fill></div>
+          <figure class="progression__car" data-progress-car>
+            <img src="assets/media/f4-progress-car.jpg" alt="Formula 4 car, side profile" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <p class="progression__status" data-progress-status>PROJECT DEVELOPMENT IN PROGRESS</p>
+        <div class="progression__text reveal">
+          <h3 class="progression__headline">EVERY STEP MOVES US FORWARD.</h3>
+          <p>Building a motorsport project takes time, commitment and consistent progress.</p>
+          <p>This section tracks the real development of NOHLAN&nbsp;F4. Every confirmed improvement contributes to the journey, bringing the project one step closer to its Formula&nbsp;4 objective.</p>
+          <p>Follow the progress as it happens.</p>
+        </div>
+        <ol class="progression__milestones" data-milestones></ol>
+      </section>
+
+      <!-- ============ SECTION 5 — SPONSORS (black) ============ -->
+      <section class="panel panel--dark sponsors" id="sponsors" aria-labelledby="sponsors-title">
+        <h2 id="sponsors-title" class="sponsors__title reveal">THE PARTNERS BEHIND THE JOURNEY.</h2>
+        <p class="sponsors__support reveal">
+          Every partnership helps build the foundations of NOHLAN&nbsp;F4. Our sponsors
+          are an essential part of this journey, supporting the development of the
+          project and helping turn ambition into opportunity.
+        </p>
+        <div class="sponsors__layout">
+          <div class="sponsors__cards sponsors__cards--left">
+            <div class="sponsor-card reveal" data-sponsor-slot="0"><p class="sponsor-card__story">MON HISTOIRE</p></div>
+            <div class="sponsor-card reveal" data-sponsor-slot="1"><p class="sponsor-card__story">MON HISTOIRE</p></div>
+          </div>
+          <div class="sponsors__column" aria-hidden="true">
+            <span class="sponsors__car" style="--row:0; --col:0"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:0; --col:1"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:1; --col:0"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:1; --col:1"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:2; --col:0"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:2; --col:1"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:3; --col:0"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="sponsors__car" style="--row:3; --col:1"><img src="assets/media/f4-top-view.png" alt="" loading="lazy" decoding="async"></span>
+          </div>
+          <div class="sponsors__cards sponsors__cards--right">
+            <div class="sponsor-card reveal" data-sponsor-slot="2"><p class="sponsor-card__story">MON HISTOIRE</p></div>
+            <div class="sponsor-card reveal" data-sponsor-slot="3"><p class="sponsor-card__story">MON HISTOIRE</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 6 — OPPORTUNITIES (white) ============ -->
+      <section class="panel panel--light opportunities" id="opportunities" aria-labelledby="opportunities-title">
+        <div class="opportunities__composition">
+          <div class="opportunities__half">
+            <div class="opp opp--panel opp--panel-left reveal" data-opp-slot="panel-left">
+              <div class="opp--light-content"><p>Discover the opportunities available to become part of the NOHLAN&nbsp;F4 project.</p></div>
+            </div>
+            <div class="opp opp--black opp--black-left reveal" data-opp-slot="black-left">
+              <div class="opp__inner">
+                <h3 class="opp__title">NEW PARTNERSHIP OPPORTUNITIES COMING SOON.</h3>
+                <p class="opp__desc">No active placement is listed right now. New partnership opportunities will be published here and displayed for exactly seven days from publication — a display period, not a reservation.</p>
+              </div>
+            </div>
+            <div class="opp opp--low opp--low-left reveal" data-opp-slot="low-left">
+              <div class="opp__inner">
+                <h3 class="opp__title">NEW PARTNERSHIP OPPORTUNITIES COMING SOON.</h3>
+                <p class="opp__desc">No active placement is listed right now. New partnership opportunities will be published here and displayed for exactly seven days from publication — a display period, not a reservation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="opportunities__half">
+            <div class="opp opp--panel opp--panel-right reveal" data-opp-slot="panel-right">
+              <div class="opp--light-content"><p>Discover the opportunities available to become part of the NOHLAN&nbsp;F4 project.</p></div>
+            </div>
+            <div class="opp opp--black opp--black-right reveal" data-opp-slot="black-right">
+              <div class="opp__inner">
+                <h3 class="opp__title">NEW PARTNERSHIP OPPORTUNITIES COMING SOON.</h3>
+                <p class="opp__desc">No active placement is listed right now. New partnership opportunities will be published here and displayed for exactly seven days from publication — a display period, not a reservation.</p>
+              </div>
+            </div>
+            <div class="opp opp--low opp--low-right reveal" data-opp-slot="low-right">
+              <div class="opp__inner">
+                <h3 class="opp__title">NEW PARTNERSHIP OPPORTUNITIES COMING SOON.</h3>
+                <p class="opp__desc">No active placement is listed right now. New partnership opportunities will be published here and displayed for exactly seven days from publication — a display period, not a reservation.</p>
+              </div>
+            </div>
+          </div>
+          <h2 id="opportunities-title" class="opportunities__headline">YOUR BRAND.<br>OUR JOURNEY.</h2>
+        </div>
+        <p class="opportunities__support reveal">
+          Discover the opportunities available to become part of the NOHLAN&nbsp;F4 project.
+        </p>
+      </section>
+
+      <!-- ============ SECTION 7 — NEWS (white) ============ -->
+      <section class="panel panel--light news" id="news" aria-labelledby="news-title">
+        <h2 id="news-title" class="news__title reveal">NEWS &amp; UPDATES</h2>
+        <div class="news__layout">
+          <article class="news-card news-card--large reveal" data-news-slot="0">
+            <div class="news-card__media">
+              <video src="assets/media/video-driver-perspective.mp4" poster="assets/media/video-driver-poster.jpg" muted loop playsinline preload="none"></video>
+              <button class="news-card__play" type="button" aria-label="Play video">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+            <div class="news-card__panel">
+              <span class="news-card__date">THE JOURNEY IS JUST GETTING STARTED.</span>
+              <h3 class="news-card__headline">Project updates will be published here.</h3>
+            </div>
+          </article>
+          <article class="news-card news-card--mid reveal" data-news-slot="1">
+            <div class="news-card__media">
+              <img src="assets/media/f4-track-action.jpg" alt="Formula 4 illustration" loading="lazy" decoding="async">
+            </div>
+            <div class="news-card__panel">
+              <span class="news-card__date">THE JOURNEY IS JUST GETTING STARTED.</span>
+              <h3 class="news-card__headline">Project updates will be published here.</h3>
+            </div>
+          </article>
+          <article class="news-card news-card--small reveal" data-news-slot="2">
+            <div class="news-card__media">
+              <img src="assets/media/f4-action-2.jpg" alt="Formula 4 illustration" loading="lazy" decoding="async">
+            </div>
+            <div class="news-card__panel">
+              <span class="news-card__date">THE JOURNEY IS JUST GETTING STARTED.</span>
+              <h3 class="news-card__headline">Project updates will be published here.</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 8 — CONTACT (white) ============ -->
+      <section class="panel panel--light contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__form-panel reveal">
+          <h2 id="contact-title" class="contact__headline">LET'S BUILD SOMETHING TOGETHER.</h2>
+          <p class="contact__intro">
+            Interested in supporting NOHLAN&nbsp;F4? We are always open to connecting
+            with brands, businesses and individuals who share our ambition. Tell us
+            about your company and how we could work together.
+          </p>
+          <form class="contact__form" data-contact-form novalidate>
+            <div class="field">
+              <label for="f-name">Full Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-company">Company Name</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email Address</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-subject">Subject</label>
+              <input id="f-subject" name="subject" type="text" required>
+            </div>
+            <div class="field">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="5" required></textarea>
+            </div>
+            <p class="contact__feedback" data-contact-feedback role="status"></p>
+            <button class="contact__submit" type="submit">SEND PARTNERSHIP REQUEST</button>
+            <p class="contact__privacy">Your data is only used to respond to your enquiry.</p>
+          </form>
+          <div class="contact__direct">
+            <a
+              class="contact__direct-item"
+              data-social-link="instagram"
+              href="https://www.instagram.com/nohlan_boyer?cnvx=cmFzaTZ2em04MHpr"
+              target="_blank"
+              rel="noopener"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"></rect><circle cx="12" cy="12" r="4.3"></circle><circle class="contact__direct-dot" cx="17.4" cy="6.6" r="1.15"></circle></svg><span>@nohlan_boyer</span></a>
+            <a class="contact__direct-item" data-contact-email href="mailto:nohlanb44@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="3.2"></rect><path d="M3.6 6.4 12 13l8.4-6.6"></path></svg>
+              <span data-contact-email-label>nohlanb44@gmail.com</span>
+            </a>
+          </div>
+        </div>
+        <div class="contact__3d-panel reveal" data-f1-stage>
+          <div class="f1-viewport" data-f1-viewport aria-label="Interactive 3D Formula 1 car model"></div>
+          <p class="contact__3d-hint">Drag to rotate</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        import("./f1-3d.js").catch((error) => {
+          console.warn("F1 model unavailable:", error && error.message);
+        });
+      }
+    </script>
+  </body>
+</html>

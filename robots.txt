@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leokaibusiness-cell.github.io/nohlan-f4/sitemap.xml

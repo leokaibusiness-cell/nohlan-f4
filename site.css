@@ -1454,3 +1454,69 @@ html.js-reveal .reveal:not(.is-visible) {
     transition: none;
   }
 }
+
+/* ================= FOOTER — crawlable internal links ================= */
+
+.site-footer {
+  padding: 54px 5vw 64px;
+  background: #eef1f3;
+  border-top: 1px solid rgba(11, 13, 14, 0.1);
+  text-align: center;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-footer__nav a {
+  color: rgba(11, 13, 14, 0.62);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-premium);
+}
+
+.site-footer__nav a:hover,
+.site-footer__nav a:focus-visible {
+  color: var(--ink);
+}
+
+.site-footer__links {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 26px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.site-footer__link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-footer__link:hover {
+  text-decoration: underline;
+}
+
+.site-footer__note {
+  margin: 18px 0 0;
+  font-size: 0.76rem;
+  color: rgba(11, 13, 14, 0.5);
+}
+
+@media (max-width: 960px) {
+  .site-footer {
+    padding: 44px 6vw 54px;
+  }
+
+  .site-footer__nav {
+    gap: 8px 18px;
+    font-size: 0.7rem;
+  }
+}

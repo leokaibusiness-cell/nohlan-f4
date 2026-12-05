@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!--
+    NOHLAN F4 is a single-page site: one indexable document whose sections are
+    reached through in-page anchors (#about, #vision, ...). Google does not index
+    fragment URLs, so only the canonical page is listed here.
+  -->
+  <url>
+    <loc>https://leokaibusiness-cell.github.io/nohlan-f4/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+</urlset>

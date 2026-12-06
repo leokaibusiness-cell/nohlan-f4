@@ -56,6 +56,16 @@ window.NOHLAN_DATA = {
   email: "nohlanb44@gmail.com",
 
   /*
+   * Partner logo displayed inside the left Opportunities card (section 6).
+   * name is used for the alternative text. Leave logo empty ("") to show only
+   * the introductory sentence.
+   */
+  opportunityPartner: {
+    name: "CIRCUITPT",
+    logo: "assets/media/partner-circuitpt.png",
+  },
+
+  /*
    * Mini sponsor strip (section 2). Keep it empty until a partner is official:
    * the site then shows "YOUR BRAND COULD BE PART OF THE JOURNEY."
    */

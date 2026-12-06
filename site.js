@@ -301,8 +301,16 @@ oppSlots.forEach((slot) => {
         </div>`;
     }
   } else {
-    slot.innerHTML =
-      '<div class="opp--light-content"><p>Discover the opportunities available to become part of the NOHLAN&nbsp;F4 project.</p></div>';
+    const partner = DATA.opportunityPartner;
+    const hasLogo = key === "panel-left" && partner && partner.logo;
+    const logo = hasLogo
+      ? `<img class="opp--light-logo" src="${String(partner.logo).replace(/["<>]/g, "")}" alt="${(
+          String(partner.name || "Partner").replace(/[<>&"]/g, "") + " logo"
+        )}" loading="lazy" decoding="async" width="1088" height="161">`
+      : "";
+    slot.innerHTML = `<div class="opp--light-content${
+      logo ? " opp--light-content--logo" : ""
+    }">${logo}<p>Discover the opportunities available to become part of the NOHLAN&nbsp;F4 project.</p></div>`;
   }
 });
 

@@ -959,6 +959,16 @@ html.js-reveal .reveal:not(.is-visible) {
   color: #4c5359;
 }
 
+.opp--light-content--logo {
+  flex-direction: column;
+  gap: 20px;
+}
+
+.opp--light-logo {
+  width: min(58%, 250px);
+  height: auto;
+}
+
 /* ================= SECTION 7 — ACTUALITÉS ================= */
 
 .news {

@@ -57,14 +57,16 @@ if (sponsorStage) {
       let idx = 0;
 
       function apply() {
+        const key = order[idx];
         order.forEach((k, i) => { if (models[k].obj) models[k].obj.visible = i === idx; });
-        label.textContent = models[order[idx]].label;
-        meta.textContent = models[order[idx]].meta;
+        if (models[key].obj) stage.focus(models[key].obj);
+        label.textContent = models[key].label;
+        meta.textContent = models[key].meta;
         dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
       }
 
       function loadModel(key) {
-        jobs[key] ??= stage.load(src[key])
+        jobs[key] ??= stage.load(src[key], key === 'driver' ? { fit: 1.5 } : undefined)
           .then((obj) => { models[key].obj = obj; apply(); return obj; })
           .catch(() => {});
         return jobs[key];

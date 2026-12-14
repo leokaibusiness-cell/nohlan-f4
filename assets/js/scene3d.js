@@ -171,7 +171,7 @@ export function createStage(canvas, options = {}) {
     // a flat subject like the F4 float tiny in a wide panel.
     const distV = (size.y * 0.5) / Math.tan(vFov / 2);
     const distH = (Math.max(size.x, size.z) * 0.5) / Math.tan(hFov / 2);
-    dist = Math.max(distV, distH) * fit;
+    dist = Math.max(distV, distH) * activeFit;
     camera.aspect = aspect;
     camera.position.set(0, dist * 0.12, dist);
     camera.lookAt(0, 0, 0);
@@ -180,12 +180,8 @@ export function createStage(canvas, options = {}) {
     key.shadow.camera.updateProjectionMatrix();
   }
 
-  function frameModel(root) {
-    box.setFromObject(root);
-    box.getSize(size);
-    box.getCenter(center);
-    root.position.sub(center);
-    // Fit the shadow frustum to the subject instead of a fixed box.
+  function applySubject() {
+    // Fit the shadow frustum and the ground plate to the current subject.
     const s = Math.max(size.x, size.z) * 0.85;
     key.shadow.camera.left = -s; key.shadow.camera.right = s;
     key.shadow.camera.top = s; key.shadow.camera.bottom = -s;
@@ -197,13 +193,23 @@ export function createStage(canvas, options = {}) {
       ground.geometry.dispose();
       ground.geometry = new THREE.PlaneGeometry(g, g);
     }
+  }
+
+  function frameModel(root) {
+    box.setFromObject(root);
+    box.getSize(size);
+    box.getCenter(center);
+    root.position.sub(center);
+    root.userData.frameSize = size.clone();
+    applySubject();
     return dist;
   }
 
   let dist = 1;
+  let activeFit = fit;
   const api = {
     group,
-    async load(src) {
+    async load(src, opts) {
       const gltf = await new Promise((res, rej) => loader.load(src, res, undefined, rej));
       const root = gltf.scene;
       root.traverse((o) => {
@@ -217,8 +223,20 @@ export function createStage(canvas, options = {}) {
         }
       });
       group.add(root);
+      activeFit = (opts && opts.fit) || fit;
+      root.userData.frameFit = activeFit;
       dist = frameModel(root);
       return root;
+    },
+    /* A stage can hold several models with very different silhouettes: the tall
+       driver bust and the flat F4 need different camera distances. Each load
+       records its own framing, and focus() restores the one for the model on
+       screen, otherwise the last model loaded crops every earlier one. */
+    focus(root) {
+      if (!root || !root.userData.frameSize) return;
+      size.copy(root.userData.frameSize);
+      activeFit = root.userData.frameFit || fit;
+      applySubject();
     },
     resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;

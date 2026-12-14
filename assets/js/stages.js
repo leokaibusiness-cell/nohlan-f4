@@ -39,7 +39,7 @@ if (sponsorStage) {
   } else {
     lazyInit(document.getElementById('sponsors'), async () => {
       const stage = createStage(sponsorStage, {
-        fov: 30, autoSpeed: 0.16, fit: 1.22, baseYaw: -0.5, pointerFollow: 0.12,
+        fov: 30, autoSpeed: 0.16, baseYaw: -0.5, pointerFollow: 0.12,
       });
       const runner = runStage(stage);
 
@@ -53,6 +53,7 @@ if (sponsorStage) {
       const dots = [...document.querySelectorAll('.sponsor-switch__dot')];
       const order = ['driver', 'car'];
       const src = { driver: 'assets/models/driver.glb', car: 'assets/models/car.glb' };
+      const fits = { driver: 1.5, car: 1.45 };
       const jobs = {};
       let idx = 0;
 
@@ -66,7 +67,7 @@ if (sponsorStage) {
       }
 
       function loadModel(key) {
-        jobs[key] ??= stage.load(src[key], key === 'driver' ? { fit: 1.5 } : undefined)
+        jobs[key] ??= stage.load(src[key], { fit: fits[key] })
           .then((obj) => { models[key].obj = obj; apply(); return obj; })
           .catch(() => {});
         return jobs[key];

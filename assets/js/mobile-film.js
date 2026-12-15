@@ -1,15 +1,15 @@
 /* The mobile film.
 
-   Three shots, straight from the reference plates, and nothing else: a studio
-   orbit around the driver (references 1 and 2, which are one continuous move),
-   then the night circuit dolly that ends beside the Formula 4 (reference 3).
-   The finger is the playhead — scrolling forward rolls the footage, scrolling
-   back rewinds it, and no frame is ever played on a timer.
+   Three shots, straight from the reference plates: a studio orbit around the driver
+   (references 1 and 2, which are one continuous move), then the night circuit dolly
+   that ends beside the Formula 4 (reference 3). It opens the page on a phone and the
+   rest of the site follows it. The finger is the playhead — scrolling forward rolls
+   the footage, scrolling back rewinds it, and no frame is ever played on a timer.
 
    The scroll length of each act lives in CSS, sized from its frame count, so the
    scrub rate is the same in every shot; this file only reads back what it costs. */
 
-import { FrameSequence, fitCanvas } from './scrub.js';
+import { FrameSequence, fitCanvas, PHONE_QUERY } from './scrub.js';
 
 const FRAME_RATIO = 612 / 1088;
 
@@ -20,6 +20,7 @@ const DISSOLVE = 22;
 
 const COUNTS = { 'film-orbit': 182, 'film-circuit': 241 };
 
+const film = document.getElementById('mfilm');
 const stage = document.getElementById('mfilmStage');
 const canvas = document.getElementById('mfilmCanvas');
 const ctx = canvas.getContext('2d', { alpha: false });
@@ -55,15 +56,26 @@ function blend(a, b, t) {
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
 }
 
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const siteTheme = themeColor?.getAttribute('content') ?? '';
+
 /* The bars the browser draws around the film follow the shot, so a night circuit
-   does not sit under a white status bar. */
+   does not sit under a white status bar. Only the stage is painted, never the body:
+   below the film the page keeps its own paper. When the film leaves the screen the
+   status bar returns to the site's own tint. */
+let onScreen = true;
 function setBackdrop(bg) {
+  if (!onScreen) return;
   if (bg === paint.bg) return;
   paint.bg = bg;
-  document.body.style.backgroundColor = bg;
   stage.style.backgroundColor = bg;
   themeColor?.setAttribute('content', bg);
 }
+
+new IntersectionObserver(([e]) => {
+  onScreen = e.isIntersecting;
+  if (!onScreen && siteTheme) themeColor?.setAttribute('content', siteTheme);
+}, { threshold: 0 }).observe(film);
 
 /* Walk the acts in order: a finished one pins the footage to its last frame, the
    first partly scrolled one owns the interpolated value. Polled from the live
@@ -74,6 +86,7 @@ function locate() {
   for (let k = 0; k < acts.length; k++) {
     const a = acts[k];
     const r = a.el.getBoundingClientRect();
+    if (!r.height) continue;
     const p = Math.max(0, Math.min(1, -r.top / r.height));
     if (p >= 1) { t = a.to; idx = k; }
     else if (p > 0) { t = a.from + (a.to - a.from) * p; idx = k; break; }
@@ -91,12 +104,12 @@ let lastI = -1;
 let lastD = 1;
 let force = true;
 let primed = false;
+let running = false;
 const paint = { w: 0, h: 0, mode: '', bg: '' };
 let lastT = performance.now();
 
-const themeColor = document.querySelector('meta[name="theme-color"]');
-
 function frame(now) {
+  if (!running) return;
   requestAnimationFrame(frame);
 
   /* Time-based approach, not a per-frame factor: a fixed lerp converges twice as
@@ -161,6 +174,21 @@ function frame(now) {
   canvas.dataset.seq = owner.seq;
 }
 
+function start() {
+  if (running) return;
+  running = true;
+  primed = false;
+  lastT = performance.now();
+  requestAnimationFrame(frame);
+}
+
+function stop() {
+  running = false;
+  for (const s of seqs.values()) s.destroy();
+  seqs.clear();
+  lastI = -1;
+}
+
 /* The opening plate is decoded before the first paint so the film never starts on an
    empty canvas; after that the loop reads the scroll and never shows a blank frame. */
 seqFor(acts[0].seq).ready(acts[0].from).then(() => {
@@ -168,8 +196,15 @@ seqFor(acts[0].seq).ready(acts[0].from).then(() => {
   paint.w = w;
   paint.h = h;
   paint.mode = fitMode(w, h);
-  setBackdrop(`rgb(${acts[0].rgb.join(',')})`);
+  stage.style.backgroundColor = `rgb(${acts[0].rgb.join(',')})`;
   seqFor(acts[0].seq).render(ctx, acts[0].from, w, h, 1, paint.mode);
-  lastT = performance.now();
-  requestAnimationFrame(frame);
+  start();
+});
+
+/* Below the phone breakpoint the acts collapse to zero height, so the scrubber has
+   nothing to read. Crossing back releases its decoders instead of letting them spin
+   on a hidden canvas, and the desktop page the window has become keeps running. */
+window.matchMedia(PHONE_QUERY).addEventListener('change', (e) => {
+  if (e.matches) start();
+  else stop();
 });

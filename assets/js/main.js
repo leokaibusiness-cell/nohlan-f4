@@ -1,4 +1,4 @@
-import { FrameSequence, fitCanvas } from './scrub.js';
+import { FrameSequence, fitCanvas, isMobile, PHONE_QUERY } from './scrub.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,11 +15,18 @@ const FRAME_COUNTS = {
   milestones: 121,
 };
 
+/* A phone streams the reduced encodes of the same two sequences. The frame numbers
+   are identical, so every chapter's declared range still maps to the same camera
+   position — only the pixels cost less. */
+const FOLDER = isMobile
+  ? { story: 'story-m', milestones: 'milestones-m' }
+  : { story: 'story', milestones: 'milestones' };
+
 function mountSequence(canvasEl, seqEl, fallbackDir) {
   const ctx = canvasEl.getContext('2d', { alpha: false });
   const seqs = new Map();
   const sourceFor = (dir) => {
-    if (!seqs.has(dir)) seqs.set(dir, new FrameSequence({ dir, count: FRAME_COUNTS[dir] }));
+    if (!seqs.has(dir)) seqs.set(dir, new FrameSequence({ dir: FOLDER[dir], count: FRAME_COUNTS[dir] }));
     return seqs.get(dir);
   };
 
@@ -163,15 +170,36 @@ if (rail && !prefersReduced) {
     });
 }
 
-/* Smooth in-page navigation without fighting ScrollTrigger. */
+/* Smooth in-page navigation without fighting ScrollTrigger. On a phone the bar is a
+   frosted overlay, so a landing has to clear it; a desktop keeps its own offset. */
+const phone = window.matchMedia(PHONE_QUERY);
 document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', (e) => {
     const el = document.querySelector(a.getAttribute('href'));
     if (!el) return;
     e.preventDefault();
-    const top = el.getBoundingClientRect().top + window.scrollY - 8;
+    const inset = phone.matches
+      ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0
+      : 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - inset - 8;
     window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
   });
 });
+
+/* The phone navigation folds into a sheet; the links stay inline on a desktop, where
+   the burger is display:none and can never be reached. */
+const burger = document.getElementById('navBurger');
+const scrim = document.getElementById('navScrim');
+if (burger && scrim) {
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  scrim.addEventListener('click', () => setMenu(false));
+  document.querySelectorAll('#navLinks a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+}
 
 window.addEventListener('beforeunload', () => { story.destroy(); milestones.destroy(); });

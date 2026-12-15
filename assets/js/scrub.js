@@ -9,6 +9,8 @@ const isMobile = window.matchMedia('(max-width: 820px), (pointer: coarse)').matc
    it, so the two compositions can never disagree about who is looking. */
 export const PHONE_QUERY = '(max-width: 820px), (hover: none) and (pointer: coarse)';
 export const isPhone = window.matchMedia(PHONE_QUERY).matches;
+/* Whether to stream the half-width encodes of the desktop sequences. */
+export { isMobile };
 
 export class FrameSequence {
   constructor({ dir, count, cacheSize = 16 }) {

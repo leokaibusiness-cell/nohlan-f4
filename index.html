@@ -88,11 +88,12 @@
 </head>
 <body>
 
-<!-- ══════════ MOBILE FILM · the three reference shots, and only those ══════════
-     Phones are taken here and nowhere else: the studio orbit (references 1 and 2,
-     one continuous move around the driver) then the night circuit dolly (reference 3).
+<!-- ══════════ MOBILE FILM · the three reference shots ══════════
+     A phone opens on this: the studio orbit (references 1 and 2, one continuous move
+     around the driver) then the night circuit dolly (reference 3).
      Each act is a scroll region sized from its own frame count, so the finger always
-     scrubs the same amount of footage per screen. The desktop page ignores this block. -->
+     scrubs the same amount of footage per screen. The rest of the site follows it,
+     in its own mobile composition. The desktop page ignores this block. -->
 <div class="mfilm" id="mfilm">
   <div class="mfilm__stage" id="mfilmStage">
     <canvas class="mfilm__canvas" id="mfilmCanvas" role="img"
@@ -125,7 +126,11 @@
     <a href="#sponsors">Sponsors</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
 </header>
+<div class="nav__scrim" id="navScrim" aria-hidden="true"></div>
 
 <main>
 
@@ -479,6 +484,23 @@
     .seq__stage { display: none; }
     .chapter { min-height: auto; background: #f2f3f3; }
     .prose, .split, .roadmap { opacity: 1; }
+    /* Without script the scrubber cannot run, so the film's scroll length would be
+       seven screens of blank page: the acts go and the opening plate stands as a
+       still. And with no burger to open the sheet, the links have to live inline. */
+    .mfilm__acts { display: none; }
+    .mfilm__stage { position: static; height: auto; }
+    .mfilm__poster { position: static; }
+    .mfilm__poster img { width: 100%; height: auto; object-fit: contain; }
+    @media (max-width: 820px), (hover: none) and (pointer: coarse) {
+      .nav__burger { display: none; }
+      .nav__links {
+        position: static; transform: none; opacity: 1; visibility: visible;
+        flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px;
+        padding: 0; background: none; border: 0; backdrop-filter: none;
+        font-size: 12px; font-weight: 500;
+      }
+      .nav__links a { padding: 4px 0; border: 0; }
+    }
   </style>
 </noscript>
 

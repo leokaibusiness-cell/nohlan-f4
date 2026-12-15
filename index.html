@@ -82,12 +82,34 @@
   }
 }
 </script>
-<script type="module" src="assets/js/main.js" defer></script>
-<script type="module" src="assets/js/stages.js" defer></script>
+<script type="module" src="assets/js/boot.js" defer></script>
 <script src="assets/js/logos.js" defer></script>
 <script src="assets/js/form.js" defer></script>
 </head>
 <body>
+
+<!-- ══════════ MOBILE FILM · the three reference shots, and only those ══════════
+     Phones are taken here and nowhere else: the studio orbit (references 1 and 2,
+     one continuous move around the driver) then the night circuit dolly (reference 3).
+     Each act is a scroll region sized from its own frame count, so the finger always
+     scrubs the same amount of footage per screen. The desktop page ignores this block. -->
+<div class="mfilm" id="mfilm">
+  <div class="mfilm__stage" id="mfilmStage">
+    <canvas class="mfilm__canvas" id="mfilmCanvas" role="img"
+            aria-label="Nohlan in full race kit turning through a white studio, then standing beside the white Formula 4 on a circuit at night."></canvas>
+    <noscript>
+      <div class="mfilm__poster">
+        <img src="assets/frames/film-orbit/001.jpg"
+             alt="Nohlan in a white race suit and helmet against a white studio backdrop.">
+      </div>
+    </noscript>
+  </div>
+  <div class="mfilm__acts" aria-hidden="true">
+    <div class="mfilm__act" style="--frames: 91"  data-seq="film-orbit"   data-from="1"   data-to="91"  data-bg="#f0f0f0"></div>
+    <div class="mfilm__act" style="--frames: 91"  data-seq="film-orbit"   data-from="92"  data-to="182" data-bg="#f0f0f0"></div>
+    <div class="mfilm__act" style="--frames: 241" data-seq="film-circuit" data-from="1"   data-to="241" data-bg="#04080f"></div>
+  </div>
+</div>
 
 <a class="skip-link" href="#home">Skip to content</a>
 
@@ -96,7 +118,7 @@
     <img class="nav__logo nav__logo--dark" src="assets/media/logo-nohlan-black.png" alt="NOHLAN F4" width="44" height="44">
     <img class="nav__logo nav__logo--light" src="assets/media/logo-nohlan-white.png" alt="" width="44" height="44" aria-hidden="true">
   </a>
-  <nav class="nav__links" aria-label="Primary">
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
     <a href="#home">Home</a>
     <a href="#driver">About</a>
     <a href="#roadmap">Progress</a>
@@ -453,7 +475,11 @@
 </footer>
 
 <noscript>
-  <style>.seq__stage{display:none}.chapter{min-height:auto;background:#f2f3f3}.prose,.split,.roadmap{opacity:1}</style>
+  <style>
+    .seq__stage { display: none; }
+    .chapter { min-height: auto; background: #f2f3f3; }
+    .prose, .split, .roadmap { opacity: 1; }
+  </style>
 </noscript>
 
 </body>

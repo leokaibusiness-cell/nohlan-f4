@@ -1,4 +1,4 @@
-import { FrameSequence, fitCanvas, isMobile } from './scrub.js';
+import { FrameSequence, fitCanvas } from './scrub.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,16 +10,29 @@ const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').mat
  * stays locked to the copy no matter how tall a chapter renders.
  * ------------------------------------------------------------------ */
 
-function mountSequence(canvasEl, seqEl, { dir, count }) {
+const FRAME_COUNTS = {
+  story: 179,
+  milestones: 121,
+};
+
+function mountSequence(canvasEl, seqEl, fallbackDir) {
   const ctx = canvasEl.getContext('2d', { alpha: false });
-  const seq = new FrameSequence({ dir, count });
-  const chapters = [...seqEl.querySelectorAll('[data-frame-start]')].map(el => ({
+  const seqs = new Map();
+  const sourceFor = (dir) => {
+    if (!seqs.has(dir)) seqs.set(dir, new FrameSequence({ dir, count: FRAME_COUNTS[dir] }));
+    return seqs.get(dir);
+  };
+
+  const chapters = [...seqEl.querySelectorAll('[data-frame-start]')].map((el) => ({
     el,
+    dir: fallbackDir,
+    count: FRAME_COUNTS[fallbackDir],
     from: +el.dataset.frameStart,
     to: +el.dataset.frameEnd,
   }));
 
-  let target = chapters[0].from;
+  let active = chapters[0];
+  let target = active.from;
   let shown = 0;
   let visible = false;
 
@@ -33,13 +46,15 @@ function mountSequence(canvasEl, seqEl, { dir, count }) {
      fast scroll that lands past a chapter's end still resolves to its last frame. */
   function recompute() {
     let t = chapters[0].from;
+    let owner = chapters[0];
     for (const c of chapters) {
       const p = c.st.progress;
-      if (p >= 1) t = c.to;
-      else if (p > 0) { t = c.from + (c.to - c.from) * p; break; }
+      if (p >= 1) { t = c.to; owner = c; }
+      else if (p > 0) { t = c.from + (c.to - c.from) * p; owner = c; break; }
       else break;
     }
     target = t;
+    active = owner;
   }
 
   ScrollTrigger.create({
@@ -48,40 +63,47 @@ function mountSequence(canvasEl, seqEl, { dir, count }) {
     end: 'bottom top',
     onToggle(self) {
       visible = self.isActive;
-      if (visible) seq.preload(Math.round(target), 1);
+      if (visible) sourceFor(active.dir).preload(Math.round(target), 1);
     },
   });
 
   let lastI = 0;
-  function frame() {
+  let lastT = performance.now();
+  function frame(now) {
     requestAnimationFrame(frame);
+    /* Time-based approach instead of a fixed per-frame factor: a per-frame lerp
+       converges twice as fast on a 120Hz phone as on a 60Hz one, so the frame
+       would lag the thumb by a different amount on every device. */
+    const dt = Math.min((now - lastT) / 1000, 0.1);
+    lastT = now;
     recompute();
-    if (!visible) return;
+    if (!visible) { shown = target; return; }
     const { w, h } = fitCanvas(canvasEl, ctx);
-    const ease = prefersReduced ? 1 : 0.22;
-    shown += (target - shown) * ease;
+    const k = prefersReduced ? 1 : 1 - Math.exp(-13 * dt);
+    shown += (target - shown) * k;
     if (Math.abs(target - shown) < 0.02) shown = target;
-    const i = Math.max(1, Math.min(count, Math.round(shown)));
+    const i = Math.max(1, Math.min(active.count, Math.round(shown)));
     const dir = i >= lastI ? 1 : -1;
     lastI = i;
     canvasEl.dataset.frame = i;
-    seq.render(ctx, i, w, h, dir);
+    canvasEl.dataset.seq = active.dir;
+    sourceFor(active.dir).render(ctx, i, w, h, dir);
   }
 
   // First paint: block on the opening frame so there is never a blank canvas.
-  seq.ready(chapters[0].from).then(() => {
+  sourceFor(chapters[0].dir).ready(chapters[0].from).then(() => {
     shown = target = chapters[0].from;
     const { w, h } = fitCanvas(canvasEl, ctx);
-    seq.render(ctx, shown, w, h, 1);
+    sourceFor(chapters[0].dir).render(ctx, shown, w, h, 1);
     requestAnimationFrame(frame);
   });
 
   window.addEventListener('resize', () => {
     const { w, h } = fitCanvas(canvasEl, ctx);
-    seq.render(ctx, Math.round(shown), w, h, 1);
+    sourceFor(active.dir).render(ctx, Math.round(shown), w, h, 1);
   });
 
-  return seq;
+  return { destroy() { for (const s of seqs.values()) s.destroy(); } };
 }
 
 /* ------------------------------------------------------------------ *
@@ -93,13 +115,13 @@ document.documentElement.classList.add('js');
 const story = mountSequence(
   document.getElementById('storyCanvas'),
   document.getElementById('story'),
-  { dir: isMobile ? 'story-m' : 'story', count: 179 },
+  'story',
 );
 
 const milestones = mountSequence(
   document.getElementById('milestoneCanvas'),
   document.getElementById('milestones'),
-  { dir: isMobile ? 'milestones-m' : 'milestones', count: 121 },
+  'milestones',
 );
 
 /* The nav and page invert for the dark cinematic act, then reset after it. */

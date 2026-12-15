@@ -63,7 +63,8 @@ a { color: inherit; }
   transition: background .5s var(--ease);
 }
 
-.nav__brand { display: block; width: 46px; }
+/* Positioned so the light logo cross-fades in place over the dark one. */
+.nav__brand { position: relative; display: block; width: 46px; }
 .nav__logo { width: 46px; height: 46px; object-fit: contain; transition: opacity .45s var(--ease); }
 .nav__logo--light { position: absolute; inset: 0; opacity: 0; }
 
@@ -493,28 +494,46 @@ a.logo-card__link { text-decoration: none; display: block; }
   .contact__stage { position: relative; top: 0; min-height: 380px; aspect-ratio: 1 / 1; }
 }
 
-@media (max-width: 820px) {
-  :root { --nav-h: 66px; }
-  .nav__links { gap: 16px; font-size: 13px; }
-  .nav__brand, .nav__logo { width: 34px; height: 34px; }
-  .seq__stage { height: 100vh; height: 100svh; }
-  .seq__scroll { margin-top: -100vh; margin-top: -100svh; }
-  .chapter { min-height: 100vh; min-height: 100svh; padding-left: 18px; padding-right: 18px; }
-  .seq--milestones::before { height: 100svh; }
-  .split--edge { grid-template-columns: 1fr; gap: 34px; }
-  .split--edge .bar--right { justify-self: start; }
-  .bar--right { padding-right: 0; padding-left: 22px; }
-  .bar--right::before { left: 0; right: auto; }
-  .chapter__col--left { max-width: 100%; }
-  .hero__title { font-size: clamp(52px, 17vw, 96px); }
-  .sponsor-switch__arrow { width: 52px; height: 52px; }
-  .roadmap__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage { height: 320px; }
-}
+/* ───────────────── The mobile film ─────────────────
+   Phones get a composition of their own: the three reference shots, scrubbed by
+   the finger, full bleed, and nothing carried over from the desktop page. The
+   desktop never reads this layer and a phone never mounts the desktop chapters.
 
-@media (max-width: 480px) {
-  .roadmap__list { grid-template-columns: 1fr; }
-  .nav__links a:nth-child(2) { display: none; }
+   The pacing lives here rather than in the script: --mf-rate is how many frames
+   of footage one screen of scrolling costs, and each act is sized from its own
+   frame count, so the scrub rate is identical across all three shots. */
+.mfilm { display: none; }
+
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  :root { --mf-vh: 100vh; --mf-rate: 60; }
+  /* dvh keeps the stage exactly the size of the screen while the browser's own
+     bar hides and returns; browsers without it keep the vh framing. */
+  @supports (height: 100dvh) { :root { --mf-vh: 100dvh; } }
+
+  html, body { background: #f0f0f0; }
+
+  .skip-link, .nav, main, .footer { display: none; }
+
+  .mfilm { display: block; position: relative; }
+  .mfilm__stage {
+    position: sticky; top: 0;
+    height: var(--mf-vh);
+    background: #f0f0f0;
+  }
+  .mfilm__canvas { display: block; width: 100%; height: 100%; }
+
+  /* The acts ride over the pinned stage. The trailing screen is what lets the
+     last frame of the final shot play out before the stage is released. */
+  .mfilm__acts {
+    margin-top: calc(-1 * var(--mf-vh));
+    padding-bottom: var(--mf-vh);
+    pointer-events: none;
+  }
+  .mfilm__act { height: calc(var(--frames) * var(--mf-vh) / var(--mf-rate)); }
+
+  /* Without script the scrubber cannot run, so the opening plate stands alone. */
+  .mfilm__poster { position: absolute; inset: 0; }
+  .mfilm__poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
 
 @media (prefers-reduced-motion: reduce) {

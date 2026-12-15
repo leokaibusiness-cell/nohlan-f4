@@ -75,7 +75,13 @@ class Turntable {
       this.vPitch = (e.clientY - this.last.y) * 0.005;
       this.last = { x: e.clientX, y: e.clientY };
     };
-    const up = () => { this.dragging = false; canvas.classList.remove('is-grabbing'); };
+    /* A lifted finger leaves no hover position behind, so the lean returns to
+       centre; a mouse keeps its last point, which is where the cursor still is. */
+    const up = (e) => {
+      this.dragging = false;
+      canvas.classList.remove('is-grabbing');
+      if (e && e.pointerType === 'touch') { this.pointer.x = 0; this.pointer.y = 0; }
+    };
 
     canvas.addEventListener('pointerdown', down);
     window.addEventListener('pointermove', move);

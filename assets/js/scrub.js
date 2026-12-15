@@ -5,6 +5,11 @@
 
 const isMobile = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 
+/* The one switch between the desktop page and the mobile film. Both sides read
+   it, so the two compositions can never disagree about who is looking. */
+export const PHONE_QUERY = '(max-width: 820px), (hover: none) and (pointer: coarse)';
+export const isPhone = window.matchMedia(PHONE_QUERY).matches;
+
 export class FrameSequence {
   constructor({ dir, count, cacheSize = 16 }) {
     this.dir = dir;
@@ -84,14 +89,20 @@ export class FrameSequence {
 
   /* Draw frame index (1-based) immediately if decoded, otherwise fall back to the
      nearest decoded frame so the canvas is never blank mid-scroll.
-     Source is cropped to cover the canvas so the framing is never stretched. */
-  render(ctx, i, w, h, dir = 1) {
+     Also warms the window around the frame, so it owns the preload cursor. */
+  render(ctx, i, w, h, dir = 1, mode = 'cover') {
     i = Math.max(1, Math.min(this.count, Math.round(i)));
     if (i !== this.active) this.preload(this.active = i, dir);
+    return this.paint(ctx, i, w, h, mode);
+  }
+
+  /* Draw without moving the preload cursor, for compositing two shots at once. */
+  paint(ctx, i, w, h, mode = 'cover') {
+    i = Math.max(1, Math.min(this.count, Math.round(i)));
     const bmp = this.bitmaps.get(i);
     if (bmp) {
       this._touch(i, bmp);
-      this._cover(ctx, bmp, w, h);
+      this._fit(ctx, bmp, w, h, mode);
       return true;
     }
     this._decode(i);
@@ -100,13 +111,21 @@ export class FrameSequence {
       const d = Math.abs(k - i);
       if (d < bestD) { bestD = d; best = v; }
     }
-    if (best) this._cover(ctx, best, w, h);
+    if (best) this._fit(ctx, best, w, h, mode);
     return false;
   }
 
-  _cover(ctx, bmp, w, h) {
+  /* cover fills the canvas and loses the overflow; contain keeps the whole frame
+     and lets the backdrop show through. Source is always centre-cropped so the
+     framing is never stretched. */
+  _fit(ctx, bmp, w, h, mode) {
     const srcRatio = bmp.width / bmp.height;
     const dstRatio = w / h;
+    if (mode === 'contain' && dstRatio > srcRatio) {
+      const dh = h, dw = h * srcRatio;
+      ctx.drawImage(bmp, 0, 0, bmp.width, bmp.height, (w - dw) / 2, 0, dw, dh);
+      return;
+    }
     let sx = 0, sy = 0, sw = bmp.width, sh = bmp.height;
     if (srcRatio > dstRatio) {
       sw = bmp.height * dstRatio;
@@ -143,5 +162,3 @@ export function fitCanvas(canvas, ctx) {
   }
   return { w, h };
 }
-
-export { isMobile };

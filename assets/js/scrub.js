@@ -5,10 +5,8 @@
 
 const isMobile = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 
-/* The one switch between the desktop page and the mobile film. Both sides read
-   it, so the two compositions can never disagree about who is looking. */
+/* The phone breakpoint, so the CSS and the scripts never disagree about who is looking. */
 export const PHONE_QUERY = '(max-width: 820px), (hover: none) and (pointer: coarse)';
-export const isPhone = window.matchMedia(PHONE_QUERY).matches;
 /* Whether to stream the half-width encodes of the desktop sequences. */
 export { isMobile };
 

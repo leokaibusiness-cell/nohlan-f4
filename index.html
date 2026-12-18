@@ -88,30 +88,6 @@
 </head>
 <body>
 
-<!-- ══════════ MOBILE FILM · the three reference shots ══════════
-     A phone opens on this: the studio orbit (references 1 and 2, one continuous move
-     around the driver) then the night circuit dolly (reference 3).
-     Each act is a scroll region sized from its own frame count, so the finger always
-     scrubs the same amount of footage per screen. The rest of the site follows it,
-     in its own mobile composition. The desktop page ignores this block. -->
-<div class="mfilm" id="mfilm">
-  <div class="mfilm__stage" id="mfilmStage">
-    <canvas class="mfilm__canvas" id="mfilmCanvas" role="img"
-            aria-label="Nohlan in full race kit turning through a white studio, then standing beside the white Formula 4 on a circuit at night."></canvas>
-    <noscript>
-      <div class="mfilm__poster">
-        <img src="assets/frames/film-orbit/001.jpg"
-             alt="Nohlan in a white race suit and helmet against a white studio backdrop.">
-      </div>
-    </noscript>
-  </div>
-  <div class="mfilm__acts" aria-hidden="true">
-    <div class="mfilm__act" style="--frames: 91"  data-seq="film-orbit"   data-from="1"   data-to="91"  data-bg="#f0f0f0"></div>
-    <div class="mfilm__act" style="--frames: 91"  data-seq="film-orbit"   data-from="92"  data-to="182" data-bg="#f0f0f0"></div>
-    <div class="mfilm__act" style="--frames: 241" data-seq="film-circuit" data-from="1"   data-to="241" data-bg="#04080f"></div>
-  </div>
-</div>
-
 <a class="skip-link" href="#home">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -484,13 +460,10 @@
     .seq__stage { display: none; }
     .chapter { min-height: auto; background: #f2f3f3; }
     .prose, .split, .roadmap { opacity: 1; }
-    /* Without script the scrubber cannot run, so the film's scroll length would be
-       seven screens of blank page: the acts go and the opening plate stands as a
-       still. And with no burger to open the sheet, the links have to live inline. */
-    .mfilm__acts { display: none; }
-    .mfilm__stage { position: static; height: auto; }
-    .mfilm__poster { position: static; }
-    .mfilm__poster img { width: 100%; height: auto; object-fit: contain; }
+    /* Without script the scrubber cannot run, so the pinned stage would cost a screen
+       of blank page per sequence: the chapters stand on their own background instead.
+       And with no burger to open the sheet, the links have to live inline. */
+    .seq__scroll { margin-top: 0; }
     @media (max-width: 820px), (hover: none) and (pointer: coarse) {
       .nav__burger { display: none; }
       .nav__links {

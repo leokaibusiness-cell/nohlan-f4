@@ -1,9 +1,5 @@
-/* One page, two layers: the desktop composition and the film that opens it on a
-   phone. The film is the only script a desktop can skip — its block is display:none
-   there, and streaming 16 MB of portrait frames into a hidden canvas would be paid
-   for and never seen. Everything else runs on both. */
+/* The same page on both layers: the mobile composition is pure CSS, so the scripts a
+   phone needs are the ones a desktop runs. Frame sequences stream the half-width
+   encodes on a phone, which main.js picks up through its own media query. */
 
-import { isPhone } from './scrub.js';
-
-if (isPhone) await import('./mobile-film.js');
 await Promise.all([import('./main.js'), import('./stages.js')]);
